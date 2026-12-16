@@ -8,11 +8,13 @@ pipeline {
     stages {
         stage('Build') {
             steps {
+                echo "Build number: ${env.BUILD_NUMBER}"
+                echo "Git commit: ${env.GIT_COMMIT}"
                 echo 'Build and package the Python application.'
                 echo 'Tool: Python Build (build)'
             }
         }
-
+        
         stage('Unit and Integration Tests') {
             steps {
                 echo 'Test individual components and their interactions.'
